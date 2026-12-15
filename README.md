@@ -1,12 +1,38 @@
-# NotMonk Client Injector
+~~**<p align="center">
+    <img src="Assets/README/ehheh.png" height="100" alt="logo">
+    <br><br>
+    <span style="font-size: 32px;"><b>NotMonk Client Injector</b></span>
+    <br>
+    A realtime injector for <a href="https://github.com/NotMonk1/NotMonk.Client">NotMonk Client</a>
+</p>
 
-Downloads the latest NotMonk.Client release and injects it into a running Gorilla Tag (Windows, or Linux through Proton). BepInEx must be installed.
+# INSTALL GUIDE
 
-```
-dotnet build NMCInjector.sln
-dotnet run --project NMCInjector/NMCInjector.csproj
-```
+**1. Get the zip for your OS**
 
-Build on the machine's own OS. On Linux, set the Steam launch options to `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
+**2. Extract the .zip**
 
-Uses SharpMonoInjector (MIT). Nothing here hides from anti-cheat.
+**3. Run the file**
+
+>[!WARNING]
+> FOR LINUX USERS:
+>
+> MAKE SURE YOU GET `NMCInjectorLINUX.zip`
+> THE WINDOWS VERSION **WILL NOT WORK ON LINUX**
+>
+>ALSO IF THE LINUX BUILD DOES NOT WORK CREATE AN ISSUE ON THE REPO
+
+### This file injects the NotMonk Client dll into your current Gorilla Tag game without needing to restart
+
+Preview:
+
+<img src="Assets/README/preview.png" alt="appprev">
+
+###### yes ik it looks bad
+
+> [!IMPORTANT]
+> NotMonk Client is not affiliated with Gorilla Tag or Another Axiom LLC and is not endorsed, sponsored, or funded by Another Axiom.
+>
+> Gorilla Tag is a trademark of Another Axiom Inc. I do not claim rights to any copyrighted, trademarked, or reserved terms.
+>
+> Another Axiom is mentioned as Another Axiom Inc. and Another Axiom LLC because they're registered as both~~**
