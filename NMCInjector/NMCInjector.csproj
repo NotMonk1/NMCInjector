@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <OutputType Condition="$([MSBuild]::IsOSPlatform('Windows'))">WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="Loader/**" />
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.11" />
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.11" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.11" />
+        <PackageReference
+            Include="Microsoft.NETFramework.ReferenceAssemblies.net472"
+            Version="1.0.3"
+            ExcludeAssets="all"
+            PrivateAssets="all"
+            GeneratePathProperty="true" />
+    </ItemGroup>
+
+    <Target Name="BuildLoader" AfterTargets="Build">
+        <PropertyGroup>
+            <LoaderRefs Condition="'$(LoaderRefs)' == ''">$(PkgMicrosoft_NETFramework_ReferenceAssemblies_net472)/build/.NETFramework/v4.7.2</LoaderRefs>
+        </PropertyGroup>
+        <Csc
+            Sources="Loader/Loader.cs"
+            References="$(LoaderRefs)/mscorlib.dll;$(LoaderRefs)/System.Core.dll"
+            OutputAssembly="$(TargetDir)NMCInjector.Loader.dll"
+            TargetType="library"
+            NoStandardLib="true"
+            NoConfig="true" />
+    </Target>
+
+    <Target Name="PublishLoader" AfterTargets="Publish">
+        <Copy
+            SourceFiles="$(TargetDir)NMCInjector.Loader.dll"
+            DestinationFolder="$(PublishDir)" />
+    </Target>
+
+    <Target
+        Name="PublishWineHelper"
+        AfterTargets="Build"
+        Condition="$([MSBuild]::IsOSPlatform('Linux')) And '$(RuntimeIdentifier)' == ''">
+        <Exec Command="dotnet publish &quot;$(MSBuildProjectFullPath)&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(TargetDir)wine-helper&quot;" />
+    </Target>
+
+</Project>

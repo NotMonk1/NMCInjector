@@ -1,0 +1,134 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="NMCInjector.MainWindow"
+    Title="NotMonk Client Injector"
+    Width="510"
+    Height="481"
+    CanResize="False"
+    SystemDecorations="None"
+    WindowStartupLocation="CenterScreen"
+    Background="#5D5DB5"
+    Foreground="Black"
+    FontFamily="avares://NMCInjector/Assets/Fonts#VCR OSD Mono">
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#3D3D8A" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="BorderBrush" Value="Black" />
+            <Setter Property="BorderThickness" Value="3" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="3">
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#4C4CA0" />
+        </Style>
+
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="#31316F" />
+        </Style>
+
+        <Style Selector="Button:disabled">
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+
+        <Style Selector="Button.title">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="Width" Value="40" />
+        </Style>
+    </Window.Styles>
+
+    <Border
+        BorderBrush="Black"
+        BorderThickness="3">
+        <Grid RowDefinitions="27,*,66">
+            <Border
+                Background="Transparent"
+                BorderBrush="Black"
+                BorderThickness="0,0,0,2"
+                PointerPressed="TitleBar_PointerPressed">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <TextBlock
+                        Text="NotMonk Client Injector"
+                        FontSize="26"
+                        Margin="21,0,0,0"
+                        VerticalAlignment="Center" />
+                    <Button
+                        Grid.Column="1"
+                        Classes="title"
+                        Content="-"
+                        Margin="0,0,14,0"
+                        Click="Minimize_Click" />
+                    <Button
+                        Grid.Column="2"
+                        Classes="title"
+                        Content="X"
+                        Margin="0,0,1,0"
+                        Click="Close_Click" />
+                </Grid>
+            </Border>
+
+            <Border
+                Grid.Row="1"
+                Margin="7,8,7,0"
+                Padding="0,0,2,4"
+                Background="#3D3D8A"
+                BorderBrush="Black"
+                BorderThickness="3"
+                CornerRadius="3">
+                <DockPanel>
+                    <TextBlock
+                        x:Name="StatusText"
+                        DockPanel.Dock="Bottom"
+                        FontSize="20"
+                        Margin="2,4,0,0"
+                        TextWrapping="Wrap" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <TextBlock
+                            x:Name="DescriptionText"
+                            Text="Loading the latest release..."
+                            FontSize="17"
+                            LineHeight="28"
+                            TextWrapping="Wrap" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Grid
+                Grid.Row="2"
+                Margin="7,12,7,10"
+                ColumnDefinitions="287,7,*">
+                <Button
+                    x:Name="InjectButton"
+                    Content="INJECT"
+                    FontSize="36"
+                    Click="Inject_Click" />
+                <Button
+                    Grid.Column="2"
+                    Content="OPEN GORILLA TAG"
+                    FontSize="20"
+                    Click="OpenGame_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
