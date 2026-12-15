@@ -31,7 +31,7 @@ Preview:
 ###### yes ik it looks bad
 
 > [!IMPORTANT]
-> NotMonk Client is not affiliated with Gorilla Tag or Another Axiom LLC and is not endorsed, sponsored, or funded by Another Axiom.
+> NotMonk Client or NotMonk Client Injector are not affiliated with Gorilla Tag or Another Axiom LLC and is not endorsed, sponsored, or funded by Another Axiom.
 >
 > Gorilla Tag is a trademark of Another Axiom Inc. I do not claim rights to any copyrighted, trademarked, or reserved terms.
 >
