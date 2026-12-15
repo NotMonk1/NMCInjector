@@ -1,4 +1,4 @@
-~~**<p align="center">
+<p align="center">
     <img src="Assets/README/ehheh.png" height="100" alt="logo">
     <br><br>
     <span style="font-size: 32px;"><b>NotMonk Client Injector</b></span>
